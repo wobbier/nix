@@ -18,3 +18,9 @@ include=~/.config/mako/wallust.conf
 [category=mpd]
 default-timeout=2000
 group-by=category
+
+# Super+N replays copies of history entries: time out like new ones (even
+# critical) and stay out of history so the originals can be replayed again.
+[category=mako-replay]
+default-timeout=5000
+history=0

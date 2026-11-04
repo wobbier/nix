@@ -3,7 +3,7 @@
 "hyprland/workspaces#4": {
 	//"format": "{name}",
 	//"format": " {name} {icon} ",
-	"format": " {icon} ",
+	"format": "{name}",
 	"show-special": false,
 	"active-only": false,
 	"on-click": "activate",
@@ -79,13 +79,6 @@
 	"on-click-right": "~/.config/hypr/scripts/Wlogout.sh",
 },
 
-"actions": {
-	"on-click-right": "mode",
-	"on-click-forward": "tz_up",
-	"on-click-backward": "tz_down",
-	"on-scroll-up": "shift_up",
-	"on-scroll-down": "shift_down"
-},
 
 "idle_inhibitor": {
 	"format": "{icon}",
@@ -213,8 +206,8 @@
 	"interval": 86400, // once every day
 	"tooltip": true,
 	"on-click": "pkill rofi || rofi -show drun -modi run,drun,filebrowser,window",
-	"on-click-middle": "~/.config/hypr/UserScripts/WallpaperSelect.sh",
-	"on-click-right": "~/.config/hypr/scripts/WaybarLayout.sh",
+	"on-click-middle": "~/.config/hypr/scripts/wallpaper_select.sh",
+	"on-click-right": "~/.config/hypr/scripts/wallpaper_picker.sh",
 },
 // This is a custom cava visualizer
 "custom/cava_mviz": {
@@ -267,17 +260,21 @@
 	"on-click-right": "swaync-client -d -sw",
 	"escape": true,
 },
-// NOTE:! This is only for Arch and Arch Based Distros  depend: \
 "custom/weather": {
-	"format": "{}",
-	"format-alt": "{alt}: {}",
-	"format-alt-click": "click",
-	"interval": 3600,
-	"return-type": "json",
-	//"exec": "~/.config/hypr/UserScripts/Weather.sh",
-	"exec": "~/.config/hypr/UserScripts/Weather.py",
-	"exec-if": "ping wttr.in -c1",
-	"tooltip": true,
+    "format": "{}",
+    "interval": 900,
+    "return-type": "json",
+    "exec": "python3 ~/.config/waybar/scripts/waybar-wttr.py",
+    "on-click": "true",
+    "tooltip": true
+},
+"custom/notifications-mako": {
+    "format": "󰂚",
+    "tooltip": true,
+    "exec": "echo; echo 'Notifications · click (Super+N): replay recent · right-click: clear all'",
+    "interval": 86400,
+    "on-click": "~/.config/hypr/scripts/notifications_recent.sh",
+    "on-click-right": "makoctl dismiss -a"
 },
 // Separators
 "custom/separator#dot": {
@@ -313,7 +310,7 @@
 
   "hyprland/window": {
     "format": "󰣆 {title}",
-    "max-length": 40,
+    "max-length": 44,
     "separate-outputs": false,
     "rewrite": {
       "^.*( — LibreWolf|LibreWolf)$": "󰈹 LibreWolf",
@@ -340,14 +337,35 @@
   "cpu": {
     "format": "󰘚 {usage}󱉸",
   },
+  "group/focus": {
+    "orientation": "horizontal",
+    "modules": ["mpris", "hyprland/window", "custom/notifications-mako"]
+  },
+  "group/hardware": {
+    "orientation": "horizontal",
+    "modules": ["memory", "custom/gpu-vram"]
+  },
   "memory": {
-	"interval": 10,
-	"format": "{used:0.1f}G 󰾆",
-	"format-alt": "{percentage}% 󰾆",
-	"format-alt-click": "click",
-	"tooltip": true,
-	"tooltip-format": "{used:0.1f}GB/{total:0.1f}G",
-	"on-click-right": "kitty --title btop sh -c 'btop'"
+    "interval": 2,
+    "format": "RAM {used:0.1f}/{total:0.0f}G",
+    "format-alt": "RAM {percentage}%",
+    "format-alt-click": 1,
+    "states": {"warning": 80, "critical": 95},
+    "tooltip": true,
+    "tooltip-format": "RAM: {used:0.1f} / {total:0.1f} GiB ({percentage}%)\nAvailable: {avail:0.1f} GiB\nSwap: {swapUsed:0.1f} / {swapTotal:0.1f} GiB\nLeft-click: usage / percentage\nRight-click: open btop",
+    "on-click-right": "kitty --title btop btop"
+},
+  "custom/gpu-vram": {
+    "interval": 2,
+    "return-type": "json",
+    "exec": "python3 ~/.config/waybar/scripts/waybar-gpu.py",
+    "format": "{text}",
+    "format-alt": "{alt}",
+    "format-alt-click": 1,
+    "hide-empty-text": true,
+    "on-click-right": "kitty --title btop btop",
+    "exec-on-event": false,
+    "tooltip": true
 },
   "disk": {
     "interval": 600,
@@ -485,33 +503,28 @@
     "escape": true
   },
 "clock": {
-	"interval": 1,
-	"format": "{:%I:%M %p}", // AM PM format
-	//"format": " {:%H:%M:%S}",
-	"format-alt": " {:%H:%M   %Y, %d %B, %A}",
-	"tooltip-format": "<tt><small>{calendar}</small></tt>",
-	"calendar": {
-		"mode": "year",
-		"mode-mon-col": 3,
-		"weeks-pos": "right",
-		"on-scroll": 1,
-		"format": {
-			"months": "<span color='#ffead3'><b>{}</b></span>",
-			"days": "<span color='#ecc6d9'><b>{}</b></span>",
-			"weeks": "<span color='#99ffdd'><b>W{}</b></span>",
-			"weekdays": "<span color='#ffcc66'><b>{}</b></span>",
-			"today": "<span color='#ff6699'><b><u>{}</u></b></span>"
-		}
-	}
+    "interval": 60,
+    "format": "{:%a %b %d  ·  %I:%M %p}",
+    "format-alt": "{:%A, %B %d  ·  %H:%M}",
+    "tooltip-format": "<b>{:%A, %B %d, %Y}</b>\n\n<span font_family='JetBrains Mono Nerd Font' size='11pt'>{calendar}</span>\n\n<small>Scroll: browse · Right-click: month/year</small>",
+    "calendar": {
+        "mode": "month",
+        "mode-mon-col": 3,
+        "weeks-pos": "",
+        "on-scroll": 1,
+        "format": {
+            "months": "<b>{}</b>",
+            "days": "{}",
+            "weekdays": "<b>{}</b>",
+            "today": "<b><u>{}</u></b>"
+        }
+    },
+    "actions": {
+        "on-click-right": "mode",
+        "on-scroll-up": "shift_down",
+        "on-scroll-down": "shift_up"
+    }
 },
-"actions": {
-	"on-click-right": "mode",
-	"on-click-forward": "tz_up",
-	"on-click-backward": "tz_down",
-	"on-scroll-up": "shift_up",
-	"on-scroll-down": "shift_down"
-},
-  },
   "group/power": {
     "orientation": "inherit",
     "drawer": {
@@ -519,25 +532,6 @@
       "transition-left-to-right": false,
     },
     "modules": ["battery", "power-profiles-daemon"],
-  },
-  "battery": {
-    "states": {
-      "good": 95,
-      "warning": 30,
-      "critical": 15
-    },
-    "format": "{icon}",
-    "format-charging": "<b>{icon} </b>",
-    "format-full": "<span color='#82A55F'><b>{icon}</b></span>",
-    "format-icons": [
-      "󰁻",
-      "󰁼",
-      "󰁾",
-      "󰂀",
-      "󰂂",
-      "󰁹"
-    ],
-    "tooltip-format": "{timeTo} {capacity} % | {power} W"
   },
   "power-profiles-daemon": {
     "format": "{icon}",
@@ -550,7 +544,6 @@
       "power-saver": "<span color='#a6e3a1'><small></small></span>"
     }
   },
-}
 
 "mpd": {
     "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ",
@@ -576,4 +569,6 @@
     },
     "tooltip-format": "MPD (connected)",
     "tooltip-format-disconnected": "MPD (disconnected)"
+}
+
 }

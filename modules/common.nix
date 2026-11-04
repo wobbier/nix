@@ -78,6 +78,12 @@
 
   programs.waybar.enable = true;
 
+  # Custom widgets and click actions need the installed system/user commands.
+  systemd.user.services.waybar.path = [
+    "/run/current-system/sw"
+    "/etc/profiles/per-user/mitch"
+  ];
+
   programs._1password.enable = true;
   programs._1password-gui = {
     enable = true;
