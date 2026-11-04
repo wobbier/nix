@@ -82,7 +82,8 @@
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "raiderio-client": "raiderio-client",
-        "spicetify-nix": "spicetify-nix"
+        "spicetify-nix": "spicetify-nix",
+        "huemungus": "huemungus"
       }
     },
     "spicetify-nix": {
@@ -118,6 +119,45 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "huemungus": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792284154,
+        "narHash": "sha256-Tev6nCYmay5h04CDfZT7A9eRtHRFN2d/hMxRGeIEsZw=",
+        "owner": "wobbier",
+        "repo": "huemungus",
+        "rev": "10920949e4b8f3c6ba159b1d95bdaae5b7b7f111",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wobbier",
+        "repo": "huemungus",
+        "type": "github"
+      }
+    },
+    "flake-utils": {
+      "inputs": {
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
         "type": "github"
       }
     }

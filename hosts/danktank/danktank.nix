@@ -2,7 +2,7 @@
 # Host: danktank
 # Role: personal desktop / gaming workstation
 
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
 {
   ########################################
@@ -132,6 +132,27 @@
   };
 
   security.polkit.enable = true;
+
+  # Ambient wallust -> Hue colour daemon. The bridge credential itself lives
+  # only in ~/.config/huemungus/config.json (0600, outside the Nix store,
+  # never generated from here) since the Nix store is world-readable and
+  # that file holds the bridge's application key - only which binary runs
+  # and how it's supervised belongs in home-manager.
+  home-manager.users.mitch.systemd.user.services.huemungusd = {
+    Unit = {
+      Description = "Huemungus ambient colour daemon for Philips Hue";
+      After = [ "network-online.target" ];
+      Wants = [ "network-online.target" ];
+    };
+
+    Service = {
+      ExecStart = "${inputs.huemungus.packages.${pkgs.system}.huemungus}/bin/huemungusd";
+      Restart = "on-failure";
+      RestartSec = "5s";
+    };
+
+    Install.WantedBy = [ "default.target" ];
+  };
 
 
 #  security.acme = {
