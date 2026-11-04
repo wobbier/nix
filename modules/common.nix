@@ -111,7 +111,8 @@
     libnotify
     kitty
     gammastep
-    flameshot
+    grimblast
+    satty
     hyprpicker
     localsend
 
