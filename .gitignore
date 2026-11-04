@@ -64,3 +64,12 @@ yarn-error.log*
 
 **/wallust/colors-*.*
 .current_wallpaper
+
+# Derived wallpaper theme outputs (sources live in wallust/templates).
+config/mako/wallust.conf
+config/btop/themes/wallust.theme
+config/wallust/colors-gtk.css
+config/wallust/colors-code.json
+config/wallust/Wallpaper.colors
+config/wallust/theme.json
+__pycache__/

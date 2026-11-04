@@ -1,26 +1,19 @@
 sort=-time
 layer=overlay
-background-color=#2e3440
 width=450
-height=200
-border-size=2
-border-color=#88c0d0
+height=220
+# Same 10px grid as Hyprland gaps: top edge lines up with the windows.
+border-size=1
 border-radius=6
+padding=14,16
+margin=10
 icons=1
-max-icon-size=64
+max-icon-size=48
 default-timeout=5000
 ignore-timeout=1
-font=monospace 14
+font=Inter 11
 
-[urgency=low]
-border-color=#cccccc
-
-[urgency=normal]
-border-color=#d08770
-
-[urgency=high]
-border-color=#bf616a
-default-timeout=0
+include=~/.config/mako/wallust.conf
 
 [category=mpd]
 default-timeout=2000

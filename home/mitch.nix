@@ -53,6 +53,8 @@
       "btop".source        = link "nix/config/btop";
       "wlogout".source     = link "nix/config/wlogout";
       "mako/config".source = link "nix/config/mako/config";
+      "gtk-3.0/gtk.css".source = link "nix/config/gtk-3.0/gtk.css";
+      "gtk-4.0/gtk.css".source = link "nix/config/gtk-4.0/gtk.css";
     };
 
   # Shell
