@@ -172,11 +172,16 @@
 
     extraPortals = with pkgs; [
       xdg-desktop-portal-hyprland
+      xdg-desktop-portal-gtk
     ];
 
     config = {
       common = {
-        default = [ "hyprland" ];
+        default = [ "gtk" ];
+        "org.freedesktop.impl.portal.ScreenCast" = [ "hyprland" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "hyprland" ];
+        "org.freedesktop.impl.portal.GlobalShortcuts" = [ "hyprland" ];
+        "org.freedesktop.impl.portal.InputCapture" = [ "hyprland" ];
       };
     };
   };
