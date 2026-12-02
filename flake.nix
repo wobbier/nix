@@ -14,11 +14,12 @@
     huemungus.inputs.nixpkgs.follows = "nixpkgs";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     spicetify-nix.inputs.nixpkgs.follows = "nixpkgs";
+    #unreal-engine.url = "github:BridgerB/unreal-engine";
     #odysseus.url = "github:pewdiepie-archdaemon/odysseus/pull/2568/head";
     #odysseus.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, archon, raiderio-client, spicetify-nix, huemungus, ... } @ inputs: #dolphin-overlay, odysseus
+  outputs = { self, nixpkgs, archon, raiderio-client, spicetify-nix, huemungus, ... } @ inputs: #dolphin-overlay, odysseus, unreal-engine
   let
     system = "x86_64-linux";
   in {
@@ -37,6 +38,7 @@
             archon.packages.${system}.archon
             raiderio-client.packages.${system}.raiderio-client
             huemungus.packages.${system}.huemungus
+            #unreal-engine.packages.${system}.unreal-engine
           ];
 
           ##nixpkgs.overlays = [

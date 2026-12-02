@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent
 OUTPUTS = {
     "colors-waybar.css": "waybar/wallust/colors-waybar.css",
     "colors-hyprland.conf": "hypr/wallust/colors-hyprland.conf",
+    "colors-hyprland.lua": "hypr/wallust/colors-hyprland.lua",
     "colors-kitty.conf": "kitty/wallust/colors-kitty.conf",
     "colors-rofi.rasi": "rofi/wallust/colors-rofi.rasi",
     "colors-mako.conf": "mako/wallust.conf",

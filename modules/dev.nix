@@ -9,7 +9,6 @@
     autoconf
     cmakeWithGui
     blender
-    jetbrains.clion
     bear
     gnumake
     gcc

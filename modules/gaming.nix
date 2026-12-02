@@ -29,7 +29,7 @@
     vesktop #discord client
 
     # gaming
-    #lutris
+    heroic
     wowup-cf # remove once I get my archon flake added to this file
     bolt-launcher # runescape
 

@@ -200,13 +200,6 @@
     enable32Bit = true;
   };
   
-  ########################################
-  # Security
-  ########################################
-  nixpkgs.config.permittedInsecurePackages = [
-    "openssl-1.1.1w"
-  ];
-
   networking.extraHosts = ''
     192.168.18.16 nucc
     192.168.18.16 deluge.mitch.gg

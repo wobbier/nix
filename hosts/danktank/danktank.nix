@@ -64,6 +64,12 @@
       user = "greeter";
     };
   };
+  # Unlock KWallet with the login password (greetd has no kwallet PAM by default,
+  # so every libsecret app - Slack, Chrome, etc. - prompted for the wallet).
+  security.pam.services.greetd.kwallet = {
+    enable = true;
+    package = pkgs.kdePackages.kwallet-pam;
+  };
 
   ########################################
   # Graphics (OpenGL / Nvidia)
@@ -113,7 +119,7 @@
     # accessible via `nvidia-settings`.
     nvidiaSettings = true;
 
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    package = config.boot.kernelPackages.nvidiaPackages.latest;
 #    package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
 #      version = "610.43.02";
 #
@@ -154,7 +160,20 @@
     Install.WantedBy = [ "default.target" ];
   };
 
+  services.ollama = {
+    enable = true;
+    host = "0.0.0.0";
+    # nixpkgs ollama-cuda 0.40.18 misses nvml.h; add cuda_nvml_dev until fixed upstream
+    package = pkgs.ollama-cuda.overrideAttrs (old: {
+      buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.cudaPackages.cuda_nvml_dev ];
+    });
+    loadModels = ["qwen3:30b"];
+  };
 
+  virtualisation.docker.enable = true;
+  users.users.mitch.extraGroups = [ "docker" ];
+  hardware.nvidia-container-toolkit.enable = true;
+  virtualisation.docker.daemon.settings.features.cdi = true;
 #  security.acme = {
 #    acceptTerms = true;
 #    defaults.email = "mitchdandrews@gmail.com";
